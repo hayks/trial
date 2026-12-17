@@ -225,7 +225,6 @@ function wds_acme_featured_post_thumb_in_feeds( $content ) {
 
 	return $content;
 }
-add_filter( 'the_excerpt_rss', 'wds_acme_featured_post_thumb_in_feeds' );
 add_filter( 'the_content_feed', 'wds_acme_featured_post_thumb_in_feeds' );
 
 
