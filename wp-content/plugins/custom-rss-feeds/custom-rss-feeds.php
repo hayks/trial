@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom RSS Feeds
  * Description: Creates a custom RSS feed based on selected category names.
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author: SiteCare
  * Author URI: https://sitecare.com
  */
@@ -100,7 +100,7 @@ function custom_rss_function() {
                 <title><?php echo $custom_title ? esc_html( $custom_title ) : get_the_title_rss(); ?></title>
                 <link><?php the_permalink_rss(); ?></link>
                 <pubDate><?php echo mysql2date('D, d M Y H:i:s +0000', get_post_time('Y-m-d H:i:s', true), false); ?></pubDate>
-                <dc:creator><?php the_author(); ?></dc:creator>
+                <dc:creator><![CDATA[<?php the_author(); ?>]]></dc:creator>
                 <guid isPermaLink="false"><?php the_guid(); ?></guid>
                 <description><![CDATA[<?php the_excerpt_rss() ?>]]></description>
                 <content:encoded><![CDATA[<?php the_content_feed() ?>]]></content:encoded>
